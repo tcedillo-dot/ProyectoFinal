@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Catálogo - Biblioteca Digital</title>
+  <link href="biblio.css" rel="stylesheet"/>
+</head>
+<body>
+  <header>
+    <h2>Biblioteca Digital</h2>
+    <div class="user-info">
+      <span id="user-display">Cargando...</span>
+      <span class="badge" id="membership-display"></span>
+      <span class="badge badge-token">Tokens: <span id="token-count">0</span> 🪙</span>
+      <span class="badge badge-token" style="background:#8b5cf6;">Gastados: <span id="spent-count">0</span> 🪙</span>
+      <button class="btn-cart" onclick="abrirCarrito()">🛒 Tienda &amp; Membresía</button>
+      <button class="btn-logout" onclick="cerrarSesion()">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <div class="container" id="catalog-container"></div>
+
+  <div class="modal" id="reader-modal">
+    <div class="modal-content">
+      <h3 id="modal-title">Título del Libro</h3>
+      <p id="modal-subtitle" style="margin: 5px 0; color: #475569; font-size: 13px;"></p>
+      <iframe class="pdf-viewer" id="pdf-frame" src=""></iframe>
+      <button class="close-btn" onclick="cerrarModal('reader-modal')">Volver al Catálogo</button>
+    </div>
+  </div>
+
+  <div class="modal" id="cart-modal">
+    <div class="modal-content" style="max-width: 500px; height: auto;">
+      <h3>🛒 Tienda y Membresía</h3>
+      <p style="font-size: 13px; color: #64748b; margin-top: 5px;">Elige una opción para recargar tu cuenta:</p>
+      
+      <div style="margin-top: 15px; max-height: 200px; overflow-y: auto;">
+        <div class="shop-option">
+          <div>
+            <strong>1 Token</strong><br/>
+            <small style="color:#64748b;">$0.25 USD</small>
+          </div>
+          <button class="btn-cart" onclick="seleccionarProducto(1, 0.25, '1 Token')">Elegir</button>
+        </div>
+        <div class="shop-option">
+          <div>
+            <strong>5 Tokens</strong><br/>
+            <small style="color:#64748b;">$1.00 USD</small>
+          </div>
+          <button class="btn-cart" onclick="seleccionarProducto(5, 1.00, '5 Tokens')">Elegir</button>
+        </div>
+        <div class="shop-option">
+          <div>
+            <strong>15 Tokens</strong><br/>
+            <small style="color:#64748b;">$2.50 USD</small>
+          </div>
+          <button class="btn-cart" onclick="seleccionarProducto(15, 2.50, '15 Tokens')">Elegir</button>
+        </div>
+        <div class="shop-option vip">
+          <div>
+            <strong>⭐ Membresía VIP (1 Mes)</strong><br/>
+            <small style="color:#047857;">Tokens Ilimitados por 30 días</small>
+          </div>
+          <button class="btn-cart" onclick="seleccionarProducto('VIP', 8.99, 'Membresía VIP (1 Mes)')" style="background:#059669;">Elegir ($8.99)</button>
+        </div>
+      </div>
+
+      <form id="payment-form" onsubmit="validarTarjeta(event)" style="display:none; margin-top:15px;">
+        <p style="font-size: 14px;">Vas a comprar: <strong id="selected-product-name">-</strong></p>
+        <p style="font-size: 14px; color: #10b981;">Monto a pagar: <strong id="selected-product-price">$0.00</strong></p>
+        
+        <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px;">
+          <input id="tarjeta" placeholder="Número de tarjeta" type="text" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;"/>
+          <div style="display: flex; gap: 8px;">
+            <input id="fecha" maxlength="5" placeholder="MM/AA" type="text" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; width: 50%;"/>
+            <input id="cvv" maxlength="3" placeholder="CVV" type="password" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; width: 50%;"/>
+          </div>
+        </div>
+
+        <div id="resultado" style="font-size: 13px; margin-top: 8px; font-weight: bold;"></div>
+        <button class="btn-pay" id="pay-button" type="submit" style="margin-top: 10px; width: 100%;">🔒 Realizar Pago Seguro</button>
+      </form>
+
+      <button class="close-btn" onclick="cerrarModal('cart-modal')" style="margin-top: 10px;">Cancelar</button>
+    </div>
+  </div>
+
+  <script src="biblio.js"></script>
+</body>
+</html>

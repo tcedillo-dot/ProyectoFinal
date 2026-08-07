@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biblioteca Digital</title>
+
+<style>
+
+body{
+    font-family:Arial, sans-serif;
+    background:#1e3a8a;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.login{
+    background:white;
+    padding:30px;
+    width:330px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0px 0px 15px rgba(0,0,0,.3);
+}
+
+input{
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+}
+
+button{
+    width:95%;
+    padding:10px;
+    margin-top:10px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+#error{
+    color:red;
+    margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login">
+
+<h2>Biblioteca Digital</h2>
+
+<input type="text" id="usuario" placeholder="Usuario">
+
+<input type="password" id="clave" placeholder="Contraseña">
+
+<button onclick="login()">Iniciar sesión</button>
+
+<button onclick="entrarInvitado()">Entrar como Invitado</button>
+
+<p id="error"></p>
+
+</div>
+
+<script>
+
+const usuarios=[
+
+{usuario:"paula",clave:"1234",rol:"usuario"},
+{usuario:"sebastian",clave:"5678",rol:"usuario"},
+{usuario:"alejandro",clave:"6767",rol:"usuario"},
+{usuario:"daniela",clave:"123",rol:"usuario"},
+{usuario:"tomas",clave:"1211",rol:"usuario"},
+{usuario:"joao",clave:"1214",rol:"usuario"}
+
+];
+
+function login(){
+
+let usuario=document.getElementById("usuario").value;
+let clave=document.getElementById("clave").value;
+
+let valido=usuarios.find(u=>u.usuario===usuario && u.clave===clave);
+
+if(valido){
+
+localStorage.setItem("rol",valido.rol);
+localStorage.setItem("usuario",valido.usuario);
+
+window.location.href="biblio.html";
+
+}else{
+
+document.getElementById("error").innerHTML="Usuario o contraseña incorrectos.";
+
+}
+
+}
+
+function entrarInvitado(){
+
+localStorage.setItem("rol","invitado");
+localStorage.setItem("usuario","Invitado");
+
+window.location.href="biblio.html";
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,199 @@
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    padding-bottom: 40px;
+  }
+  header {
+    background: #1e3a8a;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+  .user-info { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .badge {
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+  .badge-token { background: #f59e0b; color: #fff; }
+  .badge-vip { background: #10b981; color: #fff; }
+  .badge-user { background: #2563eb; color: #fff; }
+  .badge-guest { background: #64748b; color: #fff; }
+ 
+  .btn-cart {
+    background: #10b981;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 13px;
+  }
+  .btn-cart:hover { background: #059669; }
+
+  .btn-logout {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+  }
+  .btn-logout:hover { background: #dc2626; }
+ 
+  .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+ 
+  .category-section { margin-bottom: 35px; }
+  .category-title {
+    font-size: 20px;
+    color: #1e3a8a;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #cbd5e1;
+    padding-bottom: 5px;
+  }
+
+  .grid-books {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 20px;
+  }
+  .card-book {
+    background: white;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  .tag-type {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    z-index: 2;
+  }
+  .tag-free { background: #dcfce7; color: #166534; }
+  .tag-paid { background: #fee2e2; color: #991b1b; }
+
+  /* Estilos para mostrar la imagen personalizada */
+  .cover {
+    width: 100%;
+    height: 180px;
+    background: #e2e8f0;
+    border-radius: 6px;
+    margin: 15px 0 10px 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .card-book h4 { font-size: 14px; margin-bottom: 6px; }
+ 
+  .btn-read {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 5px;
+    width: 100%;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 13px;
+  }
+  .btn-read:hover { background: #1d4ed8; }
+
+  /* Modal adaptado para ver PDF */
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+  }
+  .modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 900px;
+    width: 95%;
+    height: 85vh;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+  .pdf-viewer {
+    width: 100%;
+    flex: 1;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    margin-top: 10px;
+  }
+  .close-btn {
+    background: #64748b;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 12px;
+    align-self: center;
+  }
+
+  .shop-option {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+  }
+  .shop-option.vip {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+  }
+
+  #card-element {
+    border: 1px solid #cbd5e1;
+    padding: 12px;
+    border-radius: 6px;
+    margin: 15px 0;
+    background: #f8fafc;
+  }
+  .btn-pay {
+    background: #10b981;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .btn-pay:hover { background: #059669; }
